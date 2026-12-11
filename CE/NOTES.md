@@ -104,6 +104,7 @@ v1.0.0 より前の直しは、コミット 3865d91(コアの直し)と 071eb01(
 
 - S-DD1 を使うゲームで、起動したときのロゴがノイズになりました。S-DD1 の DMA は `Settings.SDD1Pack` が FALSE だと `S9xLoadSDD1Data()` で用意する表を引きますが、`libretro.c` では、この関数は何もしない形になっています。`snes_init()` で `Settings.SDD1Pack = TRUE` にして、`SDD1_decompress()` で展開する経路を通すようにしたら、ロゴが正しく出ました(実機)(開発メモのラウンド16、2026-08-03)
 - lunoka 氏のゲーム『Mai Nurse』が、起動した直後に Datatype Misalignment の例外で落ちました。BER の PC の値を、strip する前の exe で `nm` で引くと、SPC700 の `TCALL 0` の処理(`src/spc700a.S`)の `ldrh` でした。`src/apu.h` の `SAPU` の `ExtraRAM` は奇数のオフセット(0x8B)にあり、TCALL / BRK はそこから2バイトを `ldrh` で読んでいました。`ldrb` を2回にしたら、起動するようになりました(開発メモのラウンド37、2026-09-28)
+- あるゲームで、オープニングの声が出ませんでした。`src/os9x_65c816_spcasm.S` の `asmAPU_EXECUTE2`(CPU が WAI 命令や待ちのループで次の区切りまで飛ぶときに、SPC700 を進めるマクロ)に、SPC700 をどこまで進めたか(`APU_Cycles`)を読む行が、上流から抜けていました。すぐ上の `asmAPU_EXECUTE` にはこの行があります。抜けていると、直前に比べたフラグの値(1)をそのまま引き算に使うので、SPC700 が余分に進み、CPU が送る声のデータの受け取りが壊れていました。`LDR R0,[reg_cpu_var,#APU_Cycles]` の1行を足したら、声が出るようになりました(実機の録音)。ほかのゲーム8本の音にも、おかしなところはありませんでした(実機)。同じ系統のフォークでは、SNesoid や DrNokSnes などにはこの行があり、上流の libretro/snes9x2002 にはありません(開発メモの「v1.4.1 の準備」、2026-12-11、コミット da06521、タグ v1.4.1)
 
 ## デバッグの進め方
 
