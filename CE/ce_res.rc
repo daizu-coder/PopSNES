@@ -262,7 +262,7 @@ END
  * CeBmpFontDrawOwnerCheckbox() from WM_DRAWITEM - see that file.
  * (IDC_VC_JAPANESE is a spinner value readout now, not a checkbox -
  * it reads CeLangIsJapanese() directly.) */
-IDD_VIDEOCONFIG DIALOG 0, 0, 190, 136
+IDD_VIDEOCONFIG DIALOG 0, 0, 190, 154
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Video Config"
 FONT 9, "Tahoma"
@@ -274,16 +274,25 @@ BEGIN
 
     CHECKBOX    "Transparency Effects", IDC_VC_TRANSPARENCY,  8, 24, 160, 12, BS_OWNERDRAW
 
-    LTEXT       "Frame Skip:",  IDC_VC_LBL_FRAMESKIP,   8, 42,  90, 12
-    PUSHBUTTON  "-",            IDC_VC_FRAMESKIP_DOWN, 100, 40,  14, 12, BS_OWNERDRAW
-    PUSHBUTTON  "Off",          IDC_VC_FRAMESKIP_LABEL,116, 39,  26, 14, WS_TABSTOP | BS_OWNERDRAW
-    PUSHBUTTON  "+",            IDC_VC_FRAMESKIP_UP,   144, 40,  14, 12, BS_OWNERDRAW
+    /* Skip Mode (v1.5.0): a new row where Frame Skip was; everything
+     * below it moved down 18 and the dialog grew 136 -> 154, the same
+     * height as IDD_MAINMENU. The value is 40 wide (like Scale) so
+     * "Manual" fits. */
+    LTEXT       "Skip Mode:",   IDC_VC_LBL_FSMODE,      8, 42,  90, 12
+    PUSHBUTTON  "-",            IDC_VC_FSMODE_MINUS,   100, 40,  14, 12, BS_OWNERDRAW
+    PUSHBUTTON  "Auto",         IDC_VC_FSMODE_VALUE,   116, 39,  40, 14, WS_TABSTOP | BS_OWNERDRAW
+    PUSHBUTTON  "+",            IDC_VC_FSMODE_PLUS,    158, 40,  14, 12, BS_OWNERDRAW
 
-    PUSHBUTTON  "-",            IDC_VC_LANG_MINUS,        8, 60,  14, 12, BS_OWNERDRAW
-    PUSHBUTTON  "English",      IDC_VC_JAPANESE,         24, 59, 120, 14, WS_TABSTOP | BS_OWNERDRAW
-    PUSHBUTTON  "+",            IDC_VC_LANG_PLUS,       146, 60,  14, 12, BS_OWNERDRAW
+    LTEXT       "Frame Skip:",  IDC_VC_LBL_FRAMESKIP,   8, 60,  90, 12
+    PUSHBUTTON  "-",            IDC_VC_FRAMESKIP_DOWN, 100, 58,  14, 12, BS_OWNERDRAW
+    PUSHBUTTON  "Off",          IDC_VC_FRAMESKIP_LABEL,116, 57,  26, 14, WS_TABSTOP | BS_OWNERDRAW
+    PUSHBUTTON  "+",            IDC_VC_FRAMESKIP_UP,   144, 58,  14, 12, BS_OWNERDRAW
 
-    CHECKBOX    "Enable Debug Logging", IDC_VC_DEBUGLOG, 8, 74, 160, 12, BS_OWNERDRAW
+    PUSHBUTTON  "-",            IDC_VC_LANG_MINUS,        8, 78,  14, 12, BS_OWNERDRAW
+    PUSHBUTTON  "English",      IDC_VC_JAPANESE,         24, 77, 120, 14, WS_TABSTOP | BS_OWNERDRAW
+    PUSHBUTTON  "+",            IDC_VC_LANG_PLUS,       146, 78,  14, 12, BS_OWNERDRAW
+
+    CHECKBOX    "Enable Debug Logging", IDC_VC_DEBUGLOG, 8, 92, 160, 12, BS_OWNERDRAW
 
     /* Main menu key: caption and key button on one row, laid out like
      * Frame Skip above (caption at y+3 of the button, button at x=100).
@@ -299,10 +308,10 @@ BEGIN
      * the bottom, so its center (y=96) and the caption stay where they
      * were. OK moved down 18 and the dialog grew 118 -> 136, inside
      * IDD_MAINMENU's 210x154. */
-    LTEXT       "Main Menu Key:", IDC_VC_LBL_MENUKEY,     8, 92,  90, 12
-    PUSHBUTTON  "None",         IDC_VC_MENUKEY,         100, 88,  80, 16, WS_TABSTOP | BS_OWNERDRAW
+    LTEXT       "Main Menu Key:", IDC_VC_LBL_MENUKEY,     8, 110, 90, 12
+    PUSHBUTTON  "None",         IDC_VC_MENUKEY,         100, 106, 80, 16, WS_TABSTOP | BS_OWNERDRAW
 
-    DEFPUSHBUTTON "OK",  IDOK,                          70, 112, 50, 14, BS_OWNERDRAW
+    DEFPUSHBUTTON "OK",  IDOK,                          70, 130, 50, 14, BS_OWNERDRAW
 END
 
 /* Custom ROM picker (see ce_fileopen.c) - replaces GetOpenFileNameW(),

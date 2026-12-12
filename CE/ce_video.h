@@ -76,7 +76,7 @@ int CeVideoConsumeDirty(void);
  * exposed as a per-port option, so ce_main.c's WinMain loop enforces
  * this dial's own (possibly smaller) cap itself using the pair below:
  *
- *   - CeVideoFrameSkipShouldForceRender() is checked once per frame,
+ *   - CeVideoFrameSkipOverrideStatus() (below) is checked once per frame,
  *     right before WinMain would otherwise forward CeAudioGetBufferStatus()'s
  *     real reading to the core's audio-buffer-status callback (only
  *     relevant while g_audioBuffStatusCb is non-NULL, i.e. Frame Skip >
@@ -86,10 +86,29 @@ int CeVideoConsumeDirty(void);
  *     it's told the buffer isn't active for, so this forces a render.
  *   - CeVideoFrameSkipNotifyRendered() is called exactly once per frame
  *     by ce_video_refresh() (rendered = data != NULL) to keep the
- *     consecutive-skip counter behind ShouldForceRender() in sync with
+ *     consecutive-skip counter behind OverrideStatus() in sync with
  *     what the core actually did.
+ *
+ * Skip Mode (v1.5.0) adds Manual: always skip a fixed number of frames
+ * (Video Config's Manual number, Off/1..9) after every drawn frame,
+ * whether or not the emulation is behind. The core is still asked for
+ * plain "auto"; the CE side decides each frame instead.
+ *
+ *   - CeVideoFrameSkipOverrideStatus() replaces the old
+ *     CeVideoFrameSkipShouldForceRender(). Called once per frame right
+ *     before WinMain forwards CeAudioGetBufferStatus()'s real reading to
+ *     the core's audio-buffer-status callback. Returns 0 to forward the
+ *     real reading; returns 1 after filling in the values to send
+ *     instead: "not active" to make the core draw (Auto's cap reached,
+ *     or Manual's turn to draw), "active and underrunning" to make it
+ *     skip (Manual's turn to skip).
  */
-int CeVideoFrameSkipShouldForceRender(void);
+/* For the debug log (v1.5.0): the Skip Mode in use ("auto"/"manual")
+ * and that mode's number (0 = Off). */
+const char *CeVideoGetFrameSkipModeName(void);
+int CeVideoGetFrameSkipNumber(void);
+
+int CeVideoFrameSkipOverrideStatus(int *active, unsigned *occupancyPercent, int *underrunLikely);
 void CeVideoFrameSkipNotifyRendered(int rendered);
 
 #endif

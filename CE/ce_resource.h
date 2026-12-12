@@ -217,6 +217,15 @@
 #define IDC_VC_LBL_MENUKEY       3316
 #define IDC_VC_MENUKEY           3317
 
+/* Skip Mode row (v1.5.0, above Frame Skip): "Skip Mode:"/"スキップの方法:"
+ * caption, "-" / value readout (Auto/Manual, 自動/手動) / "+" - a
+ * two-state spinner like the language row. The Frame Skip row below
+ * steps the selected mode's own number - see ce_video.c. */
+#define IDC_VC_LBL_FSMODE        3318
+#define IDC_VC_FSMODE_MINUS      3319
+#define IDC_VC_FSMODE_VALUE      3320
+#define IDC_VC_FSMODE_PLUS       3321
+
 /* Custom ROM picker (CE/ce_res.rc's IDD_FILEOPEN, CE/ce_fileopen.c) -
  * replaces GetOpenFileNameW(), which has no way to show Japanese folder/
  * file names (see ce_fileopen.c). Ported from an earlier prototype's

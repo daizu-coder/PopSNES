@@ -56,6 +56,12 @@ void CeAudioSetPaused(int paused);
 /* Frame pacing (ce_main.c's WinMain loop, ported from the sister PopPCE
  * / QuickNES CE ports): nonzero while a waveOut device is open; how much
  * audio the ring holds, in ms at the output rate (0 with no device). */
+/* How many waveOut buffers the drain thread has had to pad with silence
+ * (the ring ran dry) since the device was first opened, not counting the
+ * paused stretch (menu / settings dialogs). Only ever grows (wraps at
+ * 2^32); ce_main.c's perf log prints the difference every ~5s. */
+unsigned CeAudioGetUnderrunCount(void);
+
 int CeAudioIsActive(void);
 unsigned CeAudioGetBufferedMs(void);
 
